@@ -1,0 +1,21 @@
+BEGIN TRY
+
+    BEGIN TRY
+
+        SELECT 10 / 0;
+
+    END TRY
+    BEGIN CATCH
+
+        PRINT 'Inner CATCH';
+
+        THROW;
+
+    END CATCH
+
+END TRY
+BEGIN CATCH
+
+    PRINT 'Outer CATCH';
+
+END CATCH
