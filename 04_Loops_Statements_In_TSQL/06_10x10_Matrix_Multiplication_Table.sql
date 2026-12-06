@@ -1,35 +1,27 @@
--- 10 x 10 Matrix Multiplication Table
+DECLARE @Line VARCHAR(MAX) = '';
+DECLARE @Row  INT = 1;
+DECLARE @Col  INT = 1;
 
-DECLARE @row INT = 1;
-DECLARE @col INT;
-DECLARE @result INT;
-DECLARE @rowString VARCHAR(255);
-DECLARE @headerString VARCHAR(255);
-
--- Create the header row for the columns
-SET @headerString = CHAR(9); -- Starting with a tab for the row header space
-SET @col = 1;
-WHILE @col <= 10
+WHILE @Col <= 10
 BEGIN
-    SET @headerString = @headerString + CAST(@col AS VARCHAR) + CHAR(9); -- Append column headers
-    SET @col = @col + 1;
-END
-PRINT @headerString;
+    SET @Line = @Line + CHAR(9) + CHAR(9) + CAST(@Col AS VARCHAR(10));
+    SET @Col = @Col + 1;
+END;
 
--- Generate the multiplication table
-WHILE @row <= 10
+PRINT @Line;
+PRINT '        ---------------------------------------------------------------------------';
+
+WHILE @Row <= 10
 BEGIN
-    SET @col = 1;
-    SET @rowString = CAST(@row AS VARCHAR) + CHAR(9); -- Start each row with the row number
+    SET @Line = '';
+    SET @Col  = 1;
 
-    WHILE @col <= 10
+    WHILE @Col <= 10
     BEGIN
-        SET @result = @row * @col;
-        SET @rowString = @rowString + CAST(@result AS VARCHAR) + CHAR(9); -- Append multiplication results
-        SET @col = @col + 1;
-    END
+        SET @Line = @Line + CHAR(9) + CHAR(9) + CAST(@Row * @Col AS VARCHAR(10));
+        SET @Col = @Col + 1;
+    END;
 
-    PRINT @rowString; -- Print the row
-    SET @row = @row + 1;
-END
-
+    PRINT RIGHT('  ' + CAST(@Row AS VARCHAR(10)), 2) + '|' + @Line;
+    SET @Row = @Row + 1;
+END;
